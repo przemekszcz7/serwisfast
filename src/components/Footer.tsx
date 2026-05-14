@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wrench, Facebook, Instagram, Phone } from 'lucide-react';
+import { Wrench, Phone } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -12,17 +12,6 @@ export default function Footer() {
               <span className="font-bold text-[10px] tracking-[0.4em] uppercase font-display">
                 Serwis <span className="text-blue-600">Fast</span>
               </span>
-            </div>
-            <p className="text-[10px] leading-loose uppercase tracking-widest font-medium mb-12 max-w-xs opacity-70">
-              Inżynieria serwisowa najwyższego stopnia. Standardy fabryczne, precyzja skandynawska.
-            </p>
-            <div className="flex gap-8">
-              <a href="#" className="text-zinc-300 hover:text-blue-600 transition-all scale-125">
-                <Facebook size={12} strokeWidth={1.5} />
-              </a>
-              <a href="#" className="text-zinc-300 hover:text-blue-600 transition-all scale-125">
-                <Instagram size={12} strokeWidth={1.5} />
-              </a>
             </div>
           </div>
 
