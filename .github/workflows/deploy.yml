@@ -1,0 +1,53 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/checkout@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      # Example: Deploy to GitHub Pages (if it's a static site)
+      # Uncomment and configure if you want to use GH Pages
+      # - name: Deploy to GitHub Pages
+      #   uses: JamesIves/github-pages-deploy-action@v4
+      #   with:
+      #     folder: dist
+      #     branch: gh-pages
+
+      # Example: Deploy to Google Cloud Run (Recommended for AI Studio apps)
+      # Requires GCP credentials in repository secrets: 
+      # GDR_CREDENTIALS, GCP_PROJECT_ID, SERVICE_NAME
+      # - name: Auth to Google Cloud
+      #   uses: 'google-github-actions/auth@v2'
+      #   with:
+      #     credentials_json: '${{ secrets.GCP_CREDENTIALS }}'
+
+      # - name: Deploy to Cloud Run
+      #   uses: 'google-github-actions/deploy-cloudrun@v2'
+      #   with:
+      #     service: '${{ secrets.SERVICE_NAME }}'
+      #     region: 'europe-west1'
+      #     source: './'
